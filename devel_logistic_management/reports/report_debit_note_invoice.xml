@@ -167,11 +167,11 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-5 text-right"><span t-esc="'ETA: '"/></div>
-                                        <div class="col-5"><span t-field="o.shipment_id.eta" t-options="{'widget': 'date', 'format': 'YYYY/MM/dd'}"/></div>
+                                        <div class="col-5"><span t-field="o.shipment_id.eta" t-options="{'widget': 'date', 'format': 'dd/MM/yyyy'}"/></div>
                                     </div>
                                     <div class="row">
                                         <div class="col-5 text-right"><span t-esc="'ETR: '"/></div>
-                                        <div class="col-5"><span t-field="o.shipment_id.etr"/></div>
+                                        <div class="col-5"><span t-field="o.shipment_id.etr" t-options="{'widget': 'date', 'format': 'dd/MM/yyyy'}"/></div>
                                     </div>
                                     <div class="row">
                                         <div class="col-5 text-right"><span t-esc="'Consignee: '"/></div>
