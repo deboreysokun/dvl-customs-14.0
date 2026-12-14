@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Add Other Service Ref. to the Bad Debt Report -->
+    <record id="inherit_bad_debt_other_service_view" model="ir.ui.view">
+        <field name="name">Bad Debt Other Service</field>
+        <field name="model">res.partner.bad.debt</field>
+        <field name="inherit_id" ref="devel_logistic_management.view_res_partner_bad_debt_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='shipment_id']" position="after">
+                <field name="other_service_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

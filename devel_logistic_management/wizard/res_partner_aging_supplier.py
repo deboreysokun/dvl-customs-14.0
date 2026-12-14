@@ -20,6 +20,7 @@ class ResPartnerAgingSupplier(models.Model):
     date = fields.Date("Date", readonly=True)
     date_due = fields.Date("Due Date", readonly=True)
     inv_date_due = fields.Date("Invoice Date", readonly=True)
+    bad_debt_date = fields.Date("Bad Debt Date", readonly=True)
     total = fields.Float("Total", readonly=True)
     not_due = fields.Float("Not Due Yet", readonly=True)
     days_due_01to30 = fields.Float("1/30", readonly=True)
@@ -155,7 +156,8 @@ class ResPartnerAgingSupplier(models.Model):
                      WHEN (aml.full_reconcile_id is NOT NULL) THEN
                      aml.amount_residual END AS total,
                 ai.id as invoice_id,
-                ai.invoice_date_due as inv_date_due
+                ai.invoice_date_due as inv_date_due,
+                ai.bad_debt_date as bad_debt_date
                 FROM account_account ac, account_move_line aml
                 LEFT JOIN account_move as ai ON ai.id = aml.move_id
                 INNER JOIN
@@ -297,7 +299,8 @@ class ResPartnerAgingSupplier(models.Model):
                      WHEN (aml.full_reconcile_id is NOT NULL) THEN
                      aml.amount_residual END AS total,
                 ai.id as invoice_id,
-                ai.invoice_date_due as inv_date_due
+                ai.invoice_date_due as inv_date_due,
+                ai.bad_debt_date as bad_debt_date
                 FROM account_account ac, account_move_line aml
                 LEFT JOIN account_move as ai ON ai.id = aml.move_id
                 INNER JOIN
@@ -345,7 +348,8 @@ class ResPartnerAgingSupplier(models.Model):
                            and l.date<='{}'))
                        ELSE 0 END AS total,
                        null as invoice_id,
-                       aml.date as inv_date_due
+                       aml.date as inv_date_due,
+                       null::date as bad_debt_date
                 from account_move_line aml
                 LEFT JOIN account_move as ai ON ai.id = aml.move_id
                 where aml.date <= '{}'

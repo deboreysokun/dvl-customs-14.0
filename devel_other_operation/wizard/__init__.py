@@ -17,3 +17,4 @@ from . import create_sales_quotation
 from . import other_operation_resequence
 from . import res_partner_aging_customer
 from . import other_operation_expense_line
+from . import res_partner_bad_debt

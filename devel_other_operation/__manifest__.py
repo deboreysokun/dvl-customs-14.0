@@ -33,6 +33,7 @@
         'wizard/other_operation_resequence_view.xml',
         'wizard/res_partner_aging_customer.xml',
         'wizard/other_operation_expense_line_view.xml',
+        'wizard/res_partner_bad_debt.xml',
         'views/account_move_view.xml',
         'views/sale_quotation_view.xml',
         'views/other_operation_view.xml',

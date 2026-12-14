@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_res_partner_bad_debt_tree" model="ir.ui.view">
+        <field name="name">res.partner.bad.debt.tree</field>
+        <field name="model">res.partner.bad.debt</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false">
+                <field name="partner_id"/>
+                <field name="agent_staff_id"/>
+                <field name="date_due"/>
+                <field name="days_overdue"/>
+                <field name="bad_debt_date"/>
+                <field name="shipment_id"/>
+                <field name="invoice_ref"/>
+                <field name="total" sum="Total"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_res_partner_bad_debt_search" model="ir.ui.view">
+        <field name="name">res.partner.bad.debt.search</field>
+        <field name="model">res.partner.bad.debt</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <field name="invoice_ref"/>
+                <field name="shipment_id"/>
+                <filter name="group_partner" string="Partner" context="{'group_by': 'partner_id'}"/>
+                <filter name="group_month" string="Bad Debt Month" context="{'group_by': 'bad_debt_date:month'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_res_partner_bad_debt" model="ir.actions.act_window">
+        <field name="name">Bad Debt Report</field>
+        <field name="res_model">res.partner.bad.debt</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <menuitem id="menu_res_partner_bad_debt"
+          name="Bad Debt Report"
+          action="action_res_partner_bad_debt"
+          parent="account.menu_finance_receivables"
+          sequence="202"/>
+</odoo>

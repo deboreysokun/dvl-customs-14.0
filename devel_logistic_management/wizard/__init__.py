@@ -29,3 +29,4 @@ from . import print_expense_summary
 from . import import_operation_shipment_report
 from . import export_operation_shipment_report
 from . import transit_operation_shipment_report
+from . import res_partner_bad_debt
