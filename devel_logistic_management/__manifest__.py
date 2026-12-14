@@ -62,6 +62,7 @@
         'wizard/import_operation_shipment_report.xml',
         'wizard/export_operation_shipment_report.xml',
         'wizard/transit_operation_shipment_report.xml',
+        'wizard/res_partner_bad_debt_views.xml',
 
         'views/tax_calculation_view.xml',
         'views/shipment_expense_lines_view.xml',

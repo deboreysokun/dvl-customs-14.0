@@ -35,6 +35,7 @@ class AccountMove(models.Model):
     agent_staff_id = fields.Many2one('res.partner', string='Agent Staff Name')
     client_company_id = fields.Many2one('res.partner', string='Client of Agent')
     client_staff_id = fields.Many2one('res.partner', string="Staff of Agent's Client")
+    bad_debt_date = fields.Date(string="Bad Debt Date?")
 
     # Extra fields on Reimbursement Invoice/Bill
     is_reimbursement_invoice = fields.Boolean()

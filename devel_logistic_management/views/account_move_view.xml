@@ -81,6 +81,7 @@
                        domain="[('company_id', '=', company_id), ('partner_id','child_of', [partner_id]), ('move_type','=','out_invoice')]"
                        placeholder="Select an old invoice"
                        options="{'no_create': True}" context="{'show_total_amount': True}"/>
+                <field name="bad_debt_date"/>
             </xpath>
             <field name="partner_id" position="before">
                 <field name="company_header_id" attrs="{'invisible': [('move_type', '=', 'entry')]}"/>
